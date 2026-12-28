@@ -8,11 +8,18 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import RaptorApiError, async_get_entities, async_get_info, async_get_status
+from .api import (
+    RaptorApiError,
+    async_get_entities,
+    async_get_info,
+    async_get_status,
+    async_send_command,
+)
 from .const import (
     CONF_CFG_REV,
     CONF_SERIAL,
@@ -50,6 +57,18 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def value(self, ent_id: str) -> str | None:
         data = self.data or {}
         return (data.get("entities") or {}).get(ent_id)
+
+    async def async_command(self, ent_id: str, value: str) -> None:
+        """Invia un comando al gateway e rilegge lo stato."""
+        try:
+            await async_send_command(
+                async_get_clientsession(self.hass),
+                self.config_entry.data[CONF_HOST],
+                {"entity": ent_id, "value": value},
+            )
+        except RaptorApiError as err:
+            raise HomeAssistantError(str(err)) from err
+        await self.async_request_refresh()
 
     def device_identity(self) -> tuple[str | None, str | None, str | None, str | None]:
         """Costruttore, modello, hardware e matricola vengono dall'UPS APC (stringhe USB), come in MQTT."""

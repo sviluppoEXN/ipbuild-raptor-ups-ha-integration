@@ -28,6 +28,18 @@ async def _get_json(session: aiohttp.ClientSession, host: str, path: str) -> dic
     return data
 
 
+async def async_send_command(
+    session: aiohttp.ClientSession, host: str, payload: dict[str, str]
+) -> None:
+    url = f"http://{host}/api/command"
+    try:
+        async with asyncio.timeout(REQUEST_TIMEOUT):
+            async with session.post(url, json=payload) as resp:
+                resp.raise_for_status()
+    except (aiohttp.ClientError, TimeoutError) as err:
+        raise RaptorApiError(f"{url}: {err}") from err
+
+
 async def async_get_info(session: aiohttp.ClientSession, host: str) -> dict[str, Any]:
     return await _get_json(session, host, "/api/info")
 

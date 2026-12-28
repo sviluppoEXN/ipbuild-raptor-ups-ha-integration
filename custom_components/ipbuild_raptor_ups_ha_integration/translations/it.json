@@ -10,7 +10,7 @@
     "abort": {
       "already_configured": "Dispositivo già configurato (indirizzo aggiornato)",
       "cannot_connect": "Gateway trovato ma non risponde",
-      "auto_discovery": "Non serve aggiungerlo a mano: accendi il gateway e Raptor-UPS viene aggiunto da solo."
+      "auto_discovery": "Non serve aggiungerlo a mano: accendi il gateway e Raptor UPS Tools viene aggiunto da solo."
     }
   }
 }

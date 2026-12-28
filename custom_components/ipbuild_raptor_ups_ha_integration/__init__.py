@@ -12,7 +12,7 @@ from .coordinator import RaptorCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS = ["sensor", "binary_sensor"]
+PLATFORMS = ["sensor", "binary_sensor", "switch"]
 
 
 def _purge_entities(hass: HomeAssistant, entry: ConfigEntry) -> None:
