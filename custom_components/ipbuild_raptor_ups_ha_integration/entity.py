@@ -32,15 +32,11 @@ class RaptorEntity(CoordinatorEntity[RaptorCoordinator]):
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
         self._attr_entity_registry_enabled_default = bool(desc.get("enabled", True))
 
-        manufacturer, model, hw_version, serial_number = coordinator.device_identity()
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, serial)},
             name=DEVICE_TITLE,
-            manufacturer=manufacturer,
-            model=model,
-            hw_version=hw_version,
-            serial_number=serial_number,
             configuration_url=f"http://{entry.data['host']}/",
+            **coordinator.device_identity(),
         )
 
     @property

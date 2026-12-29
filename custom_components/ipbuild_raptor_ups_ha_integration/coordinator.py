@@ -26,6 +26,11 @@ from .const import (
     DEFAULT_HW_VERSION,
     DEFAULT_MANUFACTURER,
     DEFAULT_SCAN_INTERVAL,
+    DEVICE_HW_VERSION,
+    DEVICE_MANUFACTURER,
+    DEVICE_MODEL,
+    DEVICE_SERIAL,
+    DEVICE_SW_VERSION,
     DOMAIN,
 )
 
@@ -50,7 +55,7 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.entities: list[dict[str, Any]] = []
         self._entities_rev: int | None = None
         self._reload_scheduled = False
-        self._device_ident: tuple[str | None, str | None, str | None, str | None] | None = None
+        self._device_ident: dict[str, str | None] | None = None
         self.watch_rev = False   # attivato da __init__ dopo il primo setup
 
     # --- valori dell'UPS letti dal firmware (come le entita' MQTT omonime) ---
@@ -70,14 +75,16 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise HomeAssistantError(str(err)) from err
         await self.async_request_refresh()
 
-    def device_identity(self) -> tuple[str | None, str | None, str | None, str | None]:
-        """Costruttore, modello, hardware e matricola vengono dall'UPS APC (stringhe USB), come in MQTT."""
-        return (
-            self.value("PRODUTTORE") or DEFAULT_MANUFACTURER,
-            self.value("MODELLO") or self.info.get("model"),
-            self.value("HARDWARE") or DEFAULT_HW_VERSION,
-            self.value("SERIALE"),
-        )
+    def device_identity(self) -> dict[str, str | None]:
+        """Informazioni dispositivo come in MQTT: dati del gateway, non dell'UPS."""
+        mac = (self.info.get("mac") or "").replace(":", "").upper()
+        return {
+            "manufacturer": DEVICE_MANUFACTURER or DEFAULT_MANUFACTURER,
+            "model": DEVICE_MODEL or self.info.get("model"),
+            "sw_version": DEVICE_SW_VERSION or self.info.get("fw"),
+            "hw_version": DEVICE_HW_VERSION or DEFAULT_HW_VERSION,
+            "serial_number": DEVICE_SERIAL or mac or None,
+        }
 
     async def _async_update_data(self) -> dict[str, Any]:
         session = async_get_clientsession(self.hass)
@@ -118,7 +125,7 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return status
 
     def _sync_device_registry(self) -> None:
-        """Costruttore/modello/matricola arrivano dall'UPS dopo l'avvio: aggiorna il dispositivo."""
+        """Se cambiano (es. nuovo firmware del gateway) aggiorna il dispositivo."""
         ident = self.device_identity()
         if ident == self._device_ident:
             return
@@ -132,11 +139,4 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             identifiers={(DOMAIN, self.config_entry.data[CONF_SERIAL])}
         )
         if device is not None:
-            manufacturer, model, hw_version, serial = ident
-            registry.async_update_device(
-                device.id,
-                manufacturer=manufacturer,
-                model=model,
-                hw_version=hw_version,
-                serial_number=serial,
-            )
+            registry.async_update_device(device.id, **ident)

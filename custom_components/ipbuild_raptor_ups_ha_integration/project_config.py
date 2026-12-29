@@ -19,7 +19,7 @@ Il codice Python invece legge questo file direttamente, senza passaggi.
 # Non cambiarlo se non rinomini anche la cartella (e le entita' gia' create si perderebbero).
 DOMAIN = "ipbuild_raptor_ups_ha_integration"
 
-VERSION = "1.0.20"                       # versione che vede HACS / Home Assistant
+VERSION = "1.0.21"                       # versione che vede HACS / Home Assistant
 NAME = "Raptor UPS Tools"                     # nome dell'integrazione (manifest, hacs.json, titoli)
 DEVICE_TITLE = "ipbuild\u00ae Raptor UPS"   # titolo della voce e del dispositivo in HA
 
@@ -27,13 +27,13 @@ DEVICE_TITLE = "ipbuild\u00ae Raptor UPS"   # titolo della voce e del dispositiv
 # INFORMAZIONI DISPOSITIVO (riquadro in Home Assistant)
 # Se scrivi un testo viene mostrato quello. Con None si usa il valore letto dal dispositivo.
 # ----------------------------------------------------------------------------
-DEVICE_MANUFACTURER = None      # "di <costruttore>"
-DEVICE_MODEL = None             # modello
+DEVICE_MANUFACTURER = "EXN"     # "di <costruttore>"
+DEVICE_MODEL = "Interfaccia USB | monitoraggio UPS APC"   # modello
 DEVICE_SW_VERSION = None        # "Firmware:" (firmware del gateway)
 DEVICE_HW_VERSION = None        # "Hardware:"
-DEVICE_SERIAL = None            # "Numero di serie:" (None = MAC del dispositivo)
+DEVICE_SERIAL = None            # "Numero di serie:" (None = MAC senza i due punti)
 
-# usati solo se il campo sopra e' None e l'UPS non fornisce il valore
+# usati solo se il campo sopra e' None e il gateway non fornisce il valore
 DEFAULT_MANUFACTURER = "ipbuild"
 DEFAULT_HW_VERSION = "v001"
 
