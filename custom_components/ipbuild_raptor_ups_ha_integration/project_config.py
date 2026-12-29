@@ -19,13 +19,21 @@ Il codice Python invece legge questo file direttamente, senza passaggi.
 # Non cambiarlo se non rinomini anche la cartella (e le entita' gia' create si perderebbero).
 DOMAIN = "ipbuild_raptor_ups_ha_integration"
 
-VERSION = "1.0.17"                       # versione che vede HACS / Home Assistant
+VERSION = "1.0.20"                       # versione che vede HACS / Home Assistant
 NAME = "Raptor UPS Tools"                     # nome dell'integrazione (manifest, hacs.json, titoli)
 DEVICE_TITLE = "ipbuild\u00ae Raptor UPS"   # titolo della voce e del dispositivo in HA
 
 # ----------------------------------------------------------------------------
-# VALORI DI DEFAULT DEL DISPOSITIVO (usati se l'UPS non li fornisce)
+# INFORMAZIONI DISPOSITIVO (riquadro in Home Assistant)
+# Se scrivi un testo viene mostrato quello. Con None si usa il valore letto dal dispositivo.
 # ----------------------------------------------------------------------------
+DEVICE_MANUFACTURER = None      # "di <costruttore>"
+DEVICE_MODEL = None             # modello
+DEVICE_SW_VERSION = None        # "Firmware:" (firmware del gateway)
+DEVICE_HW_VERSION = None        # "Hardware:"
+DEVICE_SERIAL = None            # "Numero di serie:" (None = MAC del dispositivo)
+
+# usati solo se il campo sopra e' None e l'UPS non fornisce il valore
 DEFAULT_MANUFACTURER = "ipbuild"
 DEFAULT_HW_VERSION = "v001"
 
@@ -42,6 +50,7 @@ CODEOWNERS = ["@sviluppoEXN"]
 HA_MIN_VERSION = "2025.1.0"
 IOT_CLASS = "local_polling"
 INTEGRATION_TYPE = "device"
+CATEGORIES = ["energy.backup_power","computers_network.monitoring"]
 ZEROCONF_TYPES = ["_apcups._tcp.local."]
 
 # ----------------------------------------------------------------------------
