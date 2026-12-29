@@ -81,7 +81,7 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return {
             "manufacturer": DEVICE_MANUFACTURER or DEFAULT_MANUFACTURER,
             "model": DEVICE_MODEL or self.info.get("model"),
-            "sw_version": DEVICE_SW_VERSION or self.info.get("fw"),
+            "sw_version": DEVICE_SW_VERSION or (f"v{self.info['fw']}" if self.info.get("fw") else None),
             "hw_version": DEVICE_HW_VERSION or DEFAULT_HW_VERSION,
             "serial_number": DEVICE_SERIAL or mac or None,
         }
