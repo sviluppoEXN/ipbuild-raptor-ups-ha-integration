@@ -19,7 +19,7 @@ Il codice Python invece legge questo file direttamente, senza passaggi.
 # Non cambiarlo se non rinomini anche la cartella (e le entita' gia' create si perderebbero).
 DOMAIN = "ipbuild_raptor_ups_ha_integration"
 
-VERSION = "1.0.23"                       # versione che vede HACS / Home Assistant
+VERSION = "1.0.24"                       # versione che vede HACS / Home Assistant
 NAME = "Raptor UPS Tools"                     # nome dell'integrazione (manifest, hacs.json, titoli)
 DEVICE_TITLE = "ipbuild\u00ae Raptor UPS"   # titolo della voce e del dispositivo in HA
 
