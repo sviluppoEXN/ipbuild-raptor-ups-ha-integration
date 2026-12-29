@@ -4,6 +4,11 @@ I valori configurabili (nomi, versione, tempi...) stanno in project_config.py.
 """
 from .project_config import (  # noqa: F401
     DEFAULT_HW_VERSION,
+    DEVICE_HW_VERSION,
+    DEVICE_MANUFACTURER,
+    DEVICE_MODEL,
+    DEVICE_SERIAL,
+    DEVICE_SW_VERSION,
     DEFAULT_MANUFACTURER,
     DEFAULT_SCAN_INTERVAL,
     DEVICE_TITLE,

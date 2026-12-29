@@ -26,6 +26,10 @@ from .const import (
     DEFAULT_HW_VERSION,
     DEFAULT_MANUFACTURER,
     DEFAULT_SCAN_INTERVAL,
+    DEVICE_HW_VERSION,
+    DEVICE_MANUFACTURER,
+    DEVICE_MODEL,
+    DEVICE_SERIAL,
     DOMAIN,
 )
 
@@ -73,10 +77,10 @@ class RaptorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def device_identity(self) -> tuple[str | None, str | None, str | None, str | None]:
         """Costruttore, modello, hardware e matricola vengono dall'UPS APC (stringhe USB), come in MQTT."""
         return (
-            self.value("PRODUTTORE") or DEFAULT_MANUFACTURER,
-            self.value("MODELLO") or self.info.get("model"),
-            self.value("HARDWARE") or DEFAULT_HW_VERSION,
-            self.value("SERIALE"),
+            DEVICE_MANUFACTURER or self.value("PRODUTTORE") or DEFAULT_MANUFACTURER,
+            DEVICE_MODEL or self.value("MODELLO") or self.info.get("model"),
+            DEVICE_HW_VERSION or self.value("HARDWARE") or DEFAULT_HW_VERSION,
+            DEVICE_SERIAL or self.value("SERIALE"),
         )
 
     async def _async_update_data(self) -> dict[str, Any]:

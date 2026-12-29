@@ -7,7 +7,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_CFG_REV, CONF_SERIAL, DEVICE_TITLE, DOMAIN
+from .const import CONF_CFG_REV, CONF_SERIAL, DEVICE_SW_VERSION, DEVICE_TITLE, DOMAIN
 from .coordinator import RaptorCoordinator
 
 
@@ -38,6 +38,7 @@ class RaptorEntity(CoordinatorEntity[RaptorCoordinator]):
             name=DEVICE_TITLE,
             manufacturer=manufacturer,
             model=model,
+            sw_version=DEVICE_SW_VERSION,
             hw_version=hw_version,
             serial_number=serial_number,
             configuration_url=f"http://{entry.data['host']}/",
